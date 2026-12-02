@@ -187,6 +187,24 @@ def _check_module_assignments(
     return errors
 
 
+def _check_local_assignments(
+    tree: ast.AST, path: str, snake_re: re.Pattern[str]
+) -> list[str]:
+    """Verify assigned local variable names inside functions use snake_case."""
+    errors: list[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            for child in ast.walk(node):
+                if isinstance(child, ast.Name) and isinstance(
+                    child.ctx, ast.Store
+                ):
+                    if child.id != "_" and not snake_re.match(child.id):
+                        errors.append(
+                            f"Local '{child.id}' in {path}:{child.lineno}"
+                        )
+    return errors
+
+
 def _run_git(args: list[str]) -> list[str]:
     """Execute a git command and return output lines."""
     result = subprocess.run(
@@ -334,6 +352,7 @@ class TestCodeQuality(unittest.TestCase):
             self.assertEqual(
                 _check_module_assignments(tree, path, snake_re, upper_re), []
             )
+            self.assertEqual(_check_local_assignments(tree, path, snake_re), [])
 
 
 if __name__ == "__main__":

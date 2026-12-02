@@ -1,0 +1,35 @@
+{
+  "description": "Stage 3 test: copy 5-element array from [0..4] to [10..14]",
+  "program": [
+    {"op": "load_const", "reg": 0, "const": 11},
+    {"op": "write_mem", "src_reg": 0, "addr": 0},
+    {"op": "load_const", "reg": 0, "const": 22},
+    {"op": "write_mem", "src_reg": 0, "addr": 1},
+    {"op": "load_const", "reg": 0, "const": 33},
+    {"op": "write_mem", "src_reg": 0, "addr": 2},
+    {"op": "load_const", "reg": 0, "const": 44},
+    {"op": "write_mem", "src_reg": 0, "addr": 3},
+    {"op": "load_const", "reg": 0, "const": 55},
+    {"op": "write_mem", "src_reg": 0, "addr": 4},
+
+    {"op": "load_const", "reg": 1, "const": 0},
+    {"op": "read_mem", "addr_reg": 1, "dest_reg": 2},
+    {"op": "write_mem", "src_reg": 2, "addr": 10},
+
+    {"op": "load_const", "reg": 1, "const": 1},
+    {"op": "read_mem", "addr_reg": 1, "dest_reg": 2},
+    {"op": "write_mem", "src_reg": 2, "addr": 11},
+
+    {"op": "load_const", "reg": 1, "const": 2},
+    {"op": "read_mem", "addr_reg": 1, "dest_reg": 2},
+    {"op": "write_mem", "src_reg": 2, "addr": 12},
+
+    {"op": "load_const", "reg": 1, "const": 3},
+    {"op": "read_mem", "addr_reg": 1, "dest_reg": 2},
+    {"op": "write_mem", "src_reg": 2, "addr": 13},
+
+    {"op": "load_const", "reg": 1, "const": 4},
+    {"op": "read_mem", "addr_reg": 1, "dest_reg": 2},
+    {"op": "write_mem", "src_reg": 2, "addr": 14}
+  ]
+}
