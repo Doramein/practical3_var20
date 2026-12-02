@@ -1,0 +1,9 @@
+{
+  "description": "Specification test program for UVM Variant 20",
+  "program": [
+    {"op": "load_const", "reg": 0, "const": 276},
+    {"op": "read_mem", "addr_reg": 6, "dest_reg": 10},
+    {"op": "write_mem", "src_reg": 1, "addr": 462},
+    {"op": "div", "divisor_reg": 5, "target_reg": 15}
+  ]
+}
